@@ -1,0 +1,120 @@
+[
+  {
+    "title": "Mobil Bersih",
+    "image": "./asset/portfolios/portofolio-1.png",
+    "url": "https://github.com/MRamdhan/Car-Wash.git",
+    "tags": [
+      "Laravel",
+      "Bootstrap"
+    ],
+    "description": "a website to make it easier for a car wash cashier and make it easier for the owner to view car wash transaction data"
+  },
+  {
+    "title": "Destinasi",
+    "image": "./asset/portfolios/portofolio-2.png",
+    "url": "https://github.com/MRamdhan/Destinasi.git",
+    "tags": [
+      "Laravel",
+      "Bootstrap"
+    ],
+    "description": "a simple website, I was given the task of creating a destination for my school, this website can see what tourist destinations are on this website"
+  },
+  {
+    "title": "Haji Gemilang",
+    "image": "./asset/portfolios/portofolio-3.jpeg",
+    "url": "",
+    "tags": [
+      "Vue",
+      "Bootstrap"
+    ],
+    "description": "a website to make it easier for pilgrims who want to carry out the pilgrimage, starting from prayer, procedures for Hajj and others"
+  },
+  {
+    "title": "Toko Online",
+    "image": "./asset/portfolios/portofolio-4.png",
+    "url": "https://github.com/MRamdhan/Toko-Online.git",
+    "tags": [
+      "Laravel",
+      "Bootstrap"
+    ],
+    "description": "I was given the task of creating an online shop website from my school, this website can be used to sell goods or buy goods available on this website"
+  },
+  {
+    "title": "Polling",
+    "image": "./asset/portfolios/portofolio-5.jpeg",
+    "url": "",
+    "tags": [
+      "Vue",
+      "Laravel API"
+    ],
+    "description": "a website for creating polls or voting. Such as the election for class president, student council president, RT/RW head"
+  },
+  {
+    "title": "Food XYZ",
+    "image": "./asset/portfolios/portofolio-10.jpeg",
+    "url": "",
+    "tags": [
+      "Kotlin",
+      "C# API"
+    ],
+    "description": "This is my first android application, for food purchase transactions"
+  },
+  {
+    "title": "E-Certificate",
+    "image": "./asset/portfolios/portofolio-7.jpeg",
+    "url": "",
+    "tags": [
+      "Vue",
+      "Python API"
+    ],
+    "description": "This is a website that was created when I was doing PKL. this website to generate E-Certificates automatically.to make it easier for users to create E-certificates"
+  },
+  {
+    "title": "Web Sekolah",
+    "image": "./asset/portfolios/portofolio-8.png",
+    "url": "",
+    "tags": [
+      "Wordpress"
+    ],
+    "description": "The students were given the task of creating a website for the school, this website is for information about this school"
+  },
+  {
+    "title": "Cinema XYZ",
+    "image": "./asset/portfolios/XYZ.png",
+    "url": "https://github.com/MRamdhan/CinemaXYZ",
+    "tags": [
+      "Laravel",
+      "Bootstrap"
+    ],
+    "description": "This cinema web application allows cashiers to perform ticket transactions, including real-time movie selection, schedules, and seats, and supports various payment methods."
+  },
+  {
+    "title": "Badminton Court",
+    "image": "./asset/portfolios/badminton.png",
+    "url": "https://github.com/MRamdhan/Reservasi_Badminton",
+    "tags": [
+      "Python",
+      "HTML"
+    ],
+    "description": "This badminton court reservation system allows users to book courts in real-time, view availability, and manage their reservations."
+  },
+  {
+    "title": "Cegah Stunting",
+    "image": "./asset/portfolios/stunting.png",
+    "url": "https://cegahstunting-seven.vercel.app/",
+    "tags": [
+      "Python"
+    ],
+    "description": "Cegah Stunting is a web application that helps check a child’s growth using age, gender, weight, and height. It uses WHO growth standards and XGBoost to show the child’s growth status. It also has an AI chatbot (Gemma) that provides information about stunting, nutrition, and child growth. The app is built with Python and Streamlit."
+  },
+  {
+    "title": "EduQuest",
+    "image": "./asset/portfolios/eduquest.png",
+    "url": "https://eduquests.my.id/",
+    "tags": [
+      "Python",
+      "JavaScript"
+    ],
+    "description": "EduQuest is a web application that helps students learn and practice various subjects. It uses modern web technologies to provide an engaging learning experience."
+  }
+]
