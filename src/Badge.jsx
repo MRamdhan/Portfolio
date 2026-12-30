@@ -117,7 +117,7 @@ export default function Badge(){
   useEffect(()=>{
     let active=true
     const photo=new Image()
-    photo.src='./asset/me.png'
+    photo.src='./asset/me.webp'
     const fonts=Promise.all([
       document.fonts.load('300 160px '+font),
       document.fonts.load('500 32px '+font),
@@ -135,6 +135,6 @@ export default function Badge(){
     {faces&&Lanyard&&<Lanyard frontImage={faces[0]} backImage={faces[1]} cardColor="#0d1117"
       size={0.52} strapLength={0.67} strapImage={faces[2]} strapColor="#0d1015" strapWidth={0.66}
       cornerRadius={0.16} finish="matte" breeze={0.24}/>}
-    <div className="static"><span>MRamdhan　&lt;/&gt;　MRamdhan</span><img src={faces?.[0]||'./asset/me.png'} alt="Ramdhan Irawan"/></div>
+    <div className="static"><span>MRamdhan　&lt;/&gt;　MRamdhan</span><img src={faces?.[0]||'./asset/me.webp'} alt="Ramdhan Irawan"/></div>
   </div>
 }

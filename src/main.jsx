@@ -2,7 +2,6 @@ import React, {useEffect, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import projects from './projects.json'
 import Badge from './Badge'
-import '@fontsource-variable/plus-jakarta-sans/wght.css'
 import './style.css'
 
 const skills = [
@@ -58,7 +57,7 @@ function Typing(){
 function Hero(){
   return <section className="wrap hero" id="hero">
     <div className="intro">
-      <p className="hello">Hello Everyone <img width="22" src="./asset/Hi.gif" alt="👋"/></p>
+      <p className="hello">Hello Everyone <img width="22" src="./asset/hi.webp" alt="👋"/></p>
       <h1>Ramdhan<br/><span>Irawan</span></h1>
       <Typing/>
       <div className="actions"><a className="action" href="./CV_MochamadRamdhanIrawan.pdf" target="_blank" rel="noopener">Open CV <Arrow/></a>
@@ -98,7 +97,7 @@ function Projects(){
     <div className="projects">
       {projects.map(({title,image,url,tags,description})=>
         <article key={title}>
-          <div className="cover"><img loading="lazy" src={image} alt={title}/></div>
+          <div className="cover"><img loading="lazy" decoding="async" fetchPriority="low" src={image} alt={title}/></div>
           <h3>{url?<a href={url} target="_blank" rel="noopener">{title}<Arrow/></a>:title}</h3>
           <small>{tags.join('   +   ')}</small>
           <p>{description}</p>

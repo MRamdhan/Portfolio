@@ -9,7 +9,9 @@ dan menyimulasikan POST Formspree tanpa mengirim pesan.
 
 Komponen React Bits dari https://reactbits.dev/components/lanyard tersimpan di
 src/Lanyard.jsx dan src/Lanyard.css. Desain kedua sisi dibuat di src/Badge.jsx
-dari public/asset/me.png. Three.js 0.180.0 dibundel lokal. Bila WebGL tidak tersedia, kartu statis tetap terlihat.
+dari public/asset/me.webp. Three.js 0.180.0 dibundel lokal. Bila WebGL tidak tersedia, kartu statis tetap terlihat.
+Foto badge, animasi sapaan, dan cover proyek memakai WebP teroptimasi; font latin
+dimuat langsung dari src/assets agar tidak ada permintaan font tambahan.
 
 ## Konten
 

@@ -1,7 +1,7 @@
 [
   {
     "title": "Mobil Bersih",
-    "image": "./asset/portfolios/portofolio-1.png",
+    "image": "./asset/portfolios/portofolio-1.webp",
     "url": "https://github.com/MRamdhan/Car-Wash.git",
     "tags": [
       "Laravel",
@@ -11,7 +11,7 @@
   },
   {
     "title": "Destinasi",
-    "image": "./asset/portfolios/portofolio-2.png",
+    "image": "./asset/portfolios/portofolio-2.webp",
     "url": "https://github.com/MRamdhan/Destinasi.git",
     "tags": [
       "Laravel",
@@ -21,7 +21,7 @@
   },
   {
     "title": "Haji Gemilang",
-    "image": "./asset/portfolios/portofolio-3.jpeg",
+    "image": "./asset/portfolios/portofolio-3.webp",
     "url": "",
     "tags": [
       "Vue",
@@ -31,7 +31,7 @@
   },
   {
     "title": "Toko Online",
-    "image": "./asset/portfolios/portofolio-4.png",
+    "image": "./asset/portfolios/portofolio-4.webp",
     "url": "https://github.com/MRamdhan/Toko-Online.git",
     "tags": [
       "Laravel",
@@ -41,7 +41,7 @@
   },
   {
     "title": "Polling",
-    "image": "./asset/portfolios/portofolio-5.jpeg",
+    "image": "./asset/portfolios/portofolio-5.webp",
     "url": "",
     "tags": [
       "Vue",
@@ -51,7 +51,7 @@
   },
   {
     "title": "Food XYZ",
-    "image": "./asset/portfolios/portofolio-10.jpeg",
+    "image": "./asset/portfolios/portofolio-10.webp",
     "url": "",
     "tags": [
       "Kotlin",
@@ -61,7 +61,7 @@
   },
   {
     "title": "E-Certificate",
-    "image": "./asset/portfolios/portofolio-7.jpeg",
+    "image": "./asset/portfolios/portofolio-7.webp",
     "url": "",
     "tags": [
       "Vue",
@@ -71,7 +71,7 @@
   },
   {
     "title": "Web Sekolah",
-    "image": "./asset/portfolios/portofolio-8.png",
+    "image": "./asset/portfolios/portofolio-8.webp",
     "url": "",
     "tags": [
       "Wordpress"
@@ -80,7 +80,7 @@
   },
   {
     "title": "Cinema XYZ",
-    "image": "./asset/portfolios/XYZ.png",
+    "image": "./asset/portfolios/XYZ.webp",
     "url": "https://github.com/MRamdhan/CinemaXYZ",
     "tags": [
       "Laravel",
@@ -90,7 +90,7 @@
   },
   {
     "title": "Badminton Court",
-    "image": "./asset/portfolios/badminton.png",
+    "image": "./asset/portfolios/badminton.webp",
     "url": "https://github.com/MRamdhan/Reservasi_Badminton",
     "tags": [
       "Python",
@@ -100,7 +100,7 @@
   },
   {
     "title": "Cegah Stunting",
-    "image": "./asset/portfolios/stunting.png",
+    "image": "./asset/portfolios/stunting.webp",
     "url": "https://cegahstunting-seven.vercel.app/",
     "tags": [
       "Python"
@@ -109,7 +109,7 @@
   },
   {
     "title": "EduQuest",
-    "image": "./asset/portfolios/eduquest.png",
+    "image": "./asset/portfolios/eduquest.webp",
     "url": "https://eduquests.my.id/",
     "tags": [
       "Python",
