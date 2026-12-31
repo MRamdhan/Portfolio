@@ -1,0 +1,22 @@
+{
+  "profile": {
+    "first_name":"Ramdhan", "last_name":"Irawan", "role":"Fullstack Web Developer",
+    "country":"Indonesia", "phone":"+62 856-0333-3886", "email":"daniiidani883@gmail.com",
+    "cv":"./CV_MochamadRamdhanIrawan.pdf"
+  },
+  "skills": [
+    ["HTML","./asset/html.png"], ["CSS","./asset/css.png"], ["JavaScript","./asset/js.svg"],
+    ["Laravel","./asset/laravel.svg"], ["Vue.js","./asset/vue.webp"], ["Python","./asset/python.png","Beginner"],
+    ["Java","./asset/java.png","Beginner"], ["Tailwind","./asset/tailwind.svg","Beginner"],
+    ["Bootstrap","./asset/bootstrap.png"], ["Figma","./asset/figma.svg"], ["Git","./asset/git.svg"], ["Postman","./asset/postman.png"]
+  ],
+  "socials": [
+    ["instagram","https://www.instagram.com/mramdhan_dani/"],
+    ["linkedin","https://www.linkedin.com/in/mochamad-ramdhan-irawan-b4097b260/"],
+    ["github","https://github.com/MRamdhan"]
+  ],
+  "experiences": [
+    {"title":"UI/UX Design","image":"./asset/ui.png","description":"Making digital designs come to life on the platform you want. And making things easier."},
+    {"title":"Web Development","image":"./asset/web.png","description":"Manage and develop your website and also keep your website working better."}
+  ]
+}

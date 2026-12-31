@@ -159,6 +159,8 @@ article p{margin:12px 0 0;color:var(--muted);line-height:1.72;font-size:.88rem;f
 
 .projects{row-gap:62px;column-gap:32px}
 .projects article{position:relative}
+.projects article,.services article,#skills li,.intro,.contact dd{overflow-wrap:anywhere}
+.projects article>a{display:inline-block;margin-top:8px;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
 .cover{
   aspect-ratio:1.68;
   overflow:hidden;

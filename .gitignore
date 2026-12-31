@@ -3,3 +3,7 @@ dist/
 *.local
 .DS_Store
 check*.jpg
+.vercel
+.env*
+!.env.example
+!.env.cloud.example

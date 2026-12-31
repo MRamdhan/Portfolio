@@ -1,43 +1,35 @@
 import React, {useEffect, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import projects from './projects.json'
+import localProjects from './projects.json'
+import localPortfolio from './portfolio.json'
 import Badge from './Badge'
 import './style.css'
 
-const skills = [
-  ['HTML','html.png'], ['CSS','css.png'], ['JavaScript','js.svg'],
-  ['Laravel','laravel.svg'], ['Vue.js','vue.webp'], ['Python','python.png','Beginner'],
-  ['Java','java.png','Beginner'], ['Tailwind','tailwind.svg','Beginner'],
-  ['Bootstrap','bootstrap.png'], ['Figma','figma.svg'], ['Git','git.svg'], ['Postman','postman.png']
-]
+const fallback = {...localPortfolio, projects:localProjects}
+const api = import.meta.env.VITE_PORTFOLIO_API ?? (import.meta.env.DEV?'http://127.0.0.1:8000/api/portfolio':'')
 const SKILLS_PER_PAGE = 5
 const MOBILE_SKILLS_QUERY = '(max-width:520px)'
-const socials = [
-  ['instagram','https://www.instagram.com/mramdhan_dani/'],
-  ['linkedin','https://www.linkedin.com/in/mochamad-ramdhan-irawan-b4097b260/'],
-  ['github','https://github.com/MRamdhan']
-]
 
 function Arrow(){
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
 }
 
-function Navigation(){
+function Navigation({projects,skills,experiences}){
   const [open,setOpen] = useState(false)
+  const sections = {Experienced:experiences.length,Project:projects.length,Skills:skills.length,Contact:true}
   return <header onKeyDown={e=>{if(e.key==='Escape') setOpen(false)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) setOpen(false)}}>
     <div className="wrap bar">
       <a className="logo" href="#" onClick={()=>setOpen(false)}><img src="./mark.svg" alt=""/>MRamdhan</a>
       <button aria-label="Menu" aria-expanded={open} aria-controls="links" onClick={()=>setOpen(!open)}>{open?'×':'☰'}</button>
       <nav id="links" className={open?'open':''}>
-        {['Experienced','Project','Skills','Contact'].map(label=>
+        {Object.keys(sections).filter(label=>sections[label]).map(label=>
           <a key={label} href={'#'+label.toLowerCase()} onClick={()=>setOpen(false)}>{label==="Experienced"?"Experience":label==="Project"?"Projects":label}</a>)}
       </nav>
     </div>
   </header>
 }
 
-function Typing(){
-  const role = 'Fullstack Web Developer'
+function Typing({role}){
   const [text,setText] = useState(role)
   useEffect(()=>{
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -54,14 +46,14 @@ function Typing(){
   return <p className="role" aria-label={role}><span aria-hidden="true">{text}</span></p>
 }
 
-function Hero(){
+function Hero({profile,socials}){
   return <section className="wrap hero" id="hero">
     <div className="intro">
       <p className="hello">Hello Everyone <img width="22" src="./asset/hi.webp" alt="👋"/></p>
-      <h1>Ramdhan<br/><span>Irawan</span></h1>
-      <Typing/>
-      <div className="actions"><a className="action" href="./CV_MochamadRamdhanIrawan.pdf" target="_blank" rel="noopener">Open CV <Arrow/></a>
-        {socials.slice(1).reverse().map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener"><img src={"./"+name+".svg"} alt=""/>{name==="github"?"GitHub":"LinkedIn"}</a>)}
+      <h1>{profile.first_name}<br/><span>{profile.last_name}</span></h1>
+      <Typing key={profile.role} role={profile.role}/>
+      <div className="actions"><a className="action" href={profile.cv} target="_blank" rel="noopener">Open CV <Arrow/></a>
+        {socials.filter(([name])=>name!=='instagram').reverse().map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener"><img src={"./"+name+".svg"} alt=""/>{name==="github"?"GitHub":"LinkedIn"}</a>)}
       </div>
     </div>
     <div className="portrait">
@@ -77,28 +69,29 @@ function Heading({index,children}){
   return <h2><span aria-hidden="true">{index}</span>{children}</h2>
 }
 
-function Experience(){
+function Experience({experiences}){
+  if(!experiences.length) return null
   return <section className="band" id="experienced">
     <div className="wrap block">
       <Heading index="01">Experience</Heading>
       <div className="services">
-        <article><img src="./asset/ui.png" alt=""/><h3>UI/UX Design</h3>
-          <p>Making digital designs come to life on the platform you want. And making things easier.</p></article>
-        <article><img src="./asset/web.png" alt=""/><h3>Web Development</h3>
-          <p>Manage and develop your website and also keep your website working better.</p></article>
+        {experiences.map(({title,image,description})=><article key={title}><img src={image} alt=""/><h3>{title}</h3>
+          <p>{description}</p></article>)}
       </div>
     </div>
   </section>
 }
 
-function Projects(){
+function Projects({projects}){
+  if(!projects.length) return null
   return <section className="wrap block" id="project">
     <Heading index="02">Projects</Heading>
     <div className="projects">
-      {projects.map(({title,image,url,tags,description})=>
+      {projects.map(({title,image,url,demo,tags,description})=>
         <article key={title}>
           <div className="cover"><img loading="lazy" decoding="async" fetchPriority="low" src={image} alt={title}/></div>
-          <h3>{url?<a href={url} target="_blank" rel="noopener">{title}<Arrow/></a>:title}</h3>
+          <h3>{url||demo?<a href={url||demo} target="_blank" rel="noopener">{title}<Arrow/></a>:title}</h3>
+          {url&&demo&&<a href={demo} target="_blank" rel="noopener">Live demo</a>}
           <small>{tags.join('   +   ')}</small>
           <p>{description}</p>
         </article>)}
@@ -106,7 +99,7 @@ function Projects(){
   </section>
 }
 
-function Skills(){
+function Skills({skills}){
   const [isMobile,setIsMobile] = useState(()=>window.matchMedia(MOBILE_SKILLS_QUERY).matches)
   const [page,setPage] = useState(0)
   const [showAll,setShowAll] = useState(false)
@@ -132,8 +125,8 @@ function Skills(){
     <div className="wrap block">
       <Heading index="03">Skills &amp; Tools</Heading>
       <ul id="skills-list">{visibleSkills.map(([name,icon,level='Expert'])=>
-        <li key={name}><img loading="lazy" src={'./asset/'+icon} alt=""/>{name}<small>{level}</small></li>)}</ul>
-      {isMobile&&<div className="skills-controls">
+        <li key={name}><img loading="lazy" src={icon} alt=""/>{name}<small>{level}</small></li>)}</ul>
+      {isMobile&&pageCount>1&&<div className="skills-controls">
         {!showAll&&<div className="skills-pager" role="group" aria-label="Skills pagination">
           <button type="button" className="skills-arrow" aria-label="Previous skills page" aria-controls="skills-list" disabled={currentPage===0} onClick={()=>setPage(Math.max(0,currentPage-1))}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
@@ -155,7 +148,7 @@ function Skills(){
   </section>
 }
 
-function Contact(){
+function Contact({profile}){
   return <section className="wrap block" id="contact">
     <Heading index="04">Contact Me</Heading>
     <div className="contact">
@@ -166,18 +159,39 @@ function Contact(){
         <button className="action">Send Message <Arrow/></button>
       </form>
       <dl>
-        <dt>Country</dt><dd>Indonesia</dd>
-        <dt>Phone</dt><dd><a href="tel:+6285603333886">+62 856-0333-3886</a></dd>
-        <dt>Email</dt><dd><a href="mailto:daniiidani883@gmail.com">daniiidani883@gmail.com</a></dd>
+        <dt>Country</dt><dd>{profile.country}</dd>
+        <dt>Phone</dt><dd><a href={'tel:'+profile.phone.replace(/[^\d+]/g,'')}>{profile.phone}</a></dd>
+        <dt>Email</dt><dd><a href={'mailto:'+profile.email}>{profile.email}</a></dd>
       </dl>
     </div>
   </section>
 }
 
 function App(){
+  const [data,setData] = useState(api?null:fallback)
+  useEffect(()=>{
+    if(!api) return
+    const controller = new AbortController()
+    const timeout = setTimeout(()=>controller.abort(),6000)
+    fetch(api,{signal:controller.signal,headers:{Accept:'application/json'}})
+      .then(response=>{
+        if(!response.ok) throw new Error(`CMS ${response.status}`)
+        return response.json()
+      })
+      .then(result=>{
+        if(!result.profile?.role || !['socials','projects','skills','experiences'].every(key=>Array.isArray(result[key])) ||
+          !result.projects.every(item=>Array.isArray(item.tags))) throw new Error('Invalid portfolio')
+        setData(result)
+      })
+      .catch(()=>setData(fallback))
+      .finally(()=>clearTimeout(timeout))
+    return ()=>{clearTimeout(timeout);controller.abort()}
+  },[])
+  if(!data) return <main className="wrap block" role="status">Loading portfolio…</main>
+  const {profile,socials,projects,skills,experiences} = data
   return <>
-    <Navigation/>
-    <main><Hero/><Experience/><Projects/><Skills/><Contact/></main>
+    <Navigation projects={projects} skills={skills} experiences={experiences}/>
+    <main><Hero profile={profile} socials={socials}/><Experience experiences={experiences}/><Projects projects={projects}/>{skills.length>0&&<Skills skills={skills}/>}<Contact profile={profile}/></main>
     <footer><div className="wrap end"><strong>Stay in <em>touch</em></strong>
       <div>{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener"><img src={'./'+name+'.svg'} alt={name}/></a>)}
       </div><a href="#" className="up">Back to top <Arrow/></a></div>

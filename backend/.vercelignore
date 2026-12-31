@@ -1,0 +1,12 @@
+.env*
+.vercel
+vendor
+node_modules
+storage/app/**
+storage/logs/**
+storage/framework/**
+bootstrap/cache/*.php
+public/storage
+tests
+php-local
+*.cmd
